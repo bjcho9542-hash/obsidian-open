@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>옵시디언 열기</title>
+<style>
+:root { --bg: #ffffff; --fg: #222222; --btn: #7c3aed; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1e1e1e; --fg: #eeeeee; } }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg); color: var(--fg); font: 18px/1.5 -apple-system, system-ui, sans-serif; text-align: center; padding: 16px; box-sizing: border-box; }
+a.btn { display: inline-block; margin-top: 16px; padding: 14px 22px; border-radius: 12px; background: var(--btn); color: #fff; text-decoration: none; font-weight: 700; }
+small { display: block; margin-top: 14px; opacity: .6; font-size: 14px; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+  <div id="msg">옵시디언을 여는 중이에요…</div>
+  <a class="btn" id="go" href="#">옵시디언에서 열기</a>
+  <small id="file"></small>
+</main>
+<script>
+// 메일의 https 링크 → obsidian://open 으로 넘겨요 (Gmail은 obsidian:// 링크를 지워서 이 페이지를 거쳐요). vault·file 두 가지만 넘겨요
+const q = new URLSearchParams(location.search);
+const vault = q.get('vault');
+const file = q.get('file');
+const go = document.getElementById('go');
+if (vault && file) {
+  const url = 'obsidian://open?vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(file);
+  go.href = url;
+  document.getElementById('file').textContent = file;
+  location.href = url;
+} else {
+  document.getElementById('msg').textContent = '열 노트가 주소에 없어요.';
+  go.style.display = 'none';
+}
+</script>
+</body>
+</html>
